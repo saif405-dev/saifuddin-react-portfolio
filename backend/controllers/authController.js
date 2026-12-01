@@ -7,7 +7,12 @@ const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required.",
@@ -36,7 +41,7 @@ const loginAdmin = async (req, res) => {
         message: "Invalid email or password.",
       });
     }
-    
+
     if (user.role !== "admin") {
       return res.status(403).json({
         success: false,

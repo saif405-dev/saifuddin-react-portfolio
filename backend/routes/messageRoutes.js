@@ -17,8 +17,8 @@ router.post(
       .trim()
       .notEmpty()
       .withMessage("Name is required.")
-      .isLength({ max: 80 })
-      .withMessage("Name must be under 80 characters."),
+      .isLength({ max: 100 })
+      .withMessage("Name must be under 100 characters."),
 
     body("email")
       .trim()
@@ -27,11 +27,11 @@ router.post(
       .normalizeEmail()
       .isLength({ max: 254 })
       .withMessage("Email is too long."),
-
+      
     body("contact")
-      .optional()
+      .optional({ values: "falsy" })
       .trim()
-      .isLength({ max: 30 })
+      .isLength({ max: 20 })
       .withMessage("Contact number is too long."),
 
     body("subject")

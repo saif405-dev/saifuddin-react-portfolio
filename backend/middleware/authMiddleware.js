@@ -1,5 +1,6 @@
 
 const jwt = require("jsonwebtoken");
+const mongoose = require("mongoose");
 const User = require("../models/User");
 
 const protect = async (req, res, next) => {
@@ -13,9 +14,14 @@ const protect = async (req, res, next) => {
       });
     }
 
-    
-
     const token = authHeader.split(" ")[1];
+
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: "Token missing.",
+      });
+    }
 
     const decoded = jwt.verify(
       token,
@@ -26,6 +32,18 @@ const protect = async (req, res, next) => {
         algorithms: ["HS256"],
       }
     );
+
+    if (
+      !decoded ||
+      typeof decoded !== "object" ||
+      typeof decoded.id !== "string" ||
+      !mongoose.Types.ObjectId.isValid(decoded.id)
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid token payload.",
+      });
+    }
 
     const user = await User.findById(decoded.id);
 
@@ -45,18 +63,22 @@ const protect = async (req, res, next) => {
     next();
 
   } catch (error) {
-    console.error("JWT Verification Debug:", error.name, error.message);
+    console.error(
+      "Authentication Error:",
+      error.name,
+      error.message
+    );
 
-    if (error.name === "JsonWebTokenError" ||
-        error.name === "TokenExpiredError" ||
-        error.name === "NotBeforeError") {
+    if (
+      error.name === "JsonWebTokenError" ||
+      error.name === "TokenExpiredError" ||
+      error.name === "NotBeforeError"
+    ) {
       return res.status(401).json({
         success: false,
         message: "Invalid or expired token.",
       });
     }
-
-    console.error("Authentication Error:", error);
 
     return res.status(500).json({
       success: false,
