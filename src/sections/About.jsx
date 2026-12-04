@@ -1,7 +1,5 @@
 
-import React from "react";
 import {
-  ArrowUpRight,
   Code2,
   Lightbulb,
   Rocket,
@@ -11,6 +9,11 @@ import {
   GraduationCap,
   BriefcaseBusiness,
 } from "lucide-react";
+import AboutIntro from "../components/about/AboutIntro";
+import AboutProfile from "../components/about/AboutProfile";
+import AboutHighlightCard from "../components/about/AboutHighlightCard";
+import AboutTimelineItem from "../components/about/AboutTimelineItem";
+import AboutClosing from "../components/about/AboutClosing";
 
 const highlights = [
   {
@@ -68,6 +71,7 @@ const journey = [
 
 function About() {
   return (
+    <>
     <section id="about" className="page-section about-section">
       <div className="section-kicker">
         01 / ABOUT ME
@@ -91,74 +95,30 @@ function About() {
 
       {/* Introduction */}
       <div className="about-intro">
-        <div className="about-main-card">
-          <span className="about-label">HELLO, I'M SAIFUDDIN</span>
+        <AboutIntro
+          label="HELLO, I'M SAIFUDDIN"
+          title="Turning ideas into"
+          emphasizedTitle="digital experiences."
+          paragraphs={[
+            "I'm Saifuddin Mondal, an aspiring Full Stack Developer passionate about building modern, responsive and functional web applications. I enjoy transforming ideas into digital solutions through thoughtful design, clean code and practical development.",
+            "My development journey includes working with frontend technologies, backend systems, databases and API integrations. I love learning new technologies and improving my ability to solve real-world problems.",
+          ]}
+          link={{ href: "#contact", text: "Let's work together" }}
+        />
 
-          <h3>
-            Turning ideas into
-            <br />
-            <em>digital experiences.</em>
-          </h3>
-
-          <p>
-            I'm Saifuddin Mondal, an aspiring Full Stack Developer
-            passionate about building modern, responsive and
-            functional web applications.
-
-            I enjoy transforming ideas into digital solutions
-            through thoughtful design, clean code and practical
-            development.
-          </p>
-
-          <p>
-            My development journey includes working with frontend
-            technologies, backend systems, databases and API
-            integrations. I love learning new technologies and
-            improving my ability to solve real-world problems.
-          </p>
-
-          <a href="#contact" className="about-contact-link">
-            Let's work together
-            <ArrowUpRight size={16} />
-          </a>
-        </div>
-
-        <div className="about-profile-card">
-          <div className="about-profile-image">
-            <img
-              src="/Saifuddin.jpeg"
-              alt="Saifuddin Mondal"
-            />
-          </div>
-
-          <div className="about-profile-info">
-            <span>DEVELOPER PROFILE</span>
-            <h3>Saifuddin Mondal</h3>
-            <p>Full Stack Developer</p>
-          </div>
-
-          <div className="about-profile-details">
-            <div>
-              <Monitor size={16} />
-              <span>Web Development</span>
-            </div>
-
-            <div>
-              <Database size={16} />
-              <span>Backend & Database</span>
-            </div>
-
-            <div>
-              <GraduationCap size={16} />
-              <span>Computer Science</span>
-            </div>
-
-            <div>
-              <BriefcaseBusiness size={16} />
-              <span>Open to Opportunities</span>
-            </div>
-          </div>
-        </div>
+        <AboutProfile
+          imageSrc="/Saifuddin.jpeg"
+          imageAlt="Saifuddin Mondal"
+          label="DEVELOPER PROFILE"
+          name="Saifuddin Mondal"
+          role="Full Stack Developer"
+          details={[
+            { icon: Monitor, text: "Web Development" },
+            { icon: Database, text: "Backend & Database" },
+            { icon: GraduationCap, text: "Computer Science" },
+            { icon: BriefcaseBusiness, text: "Open to Opportunities" },
+          ]}
+        />
       </div>
 
       {/* Highlights */}
@@ -171,18 +131,12 @@ function About() {
 
       <div className="about-highlights">
         {highlights.map((item, index) => {
-          const Icon = item.icon;
-
           return (
-            <article className="about-highlight-card" key={item.title}>
-              <div className="about-highlight-top">
-                <Icon size={20} />
-                <span>0{index + 1}</span>
-              </div>
-
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
+            <AboutHighlightCard
+              key={item.title}
+              {...item}
+              index={index}
+            />
           );
         })}
       </div>
@@ -197,39 +151,20 @@ function About() {
 
       <div className="about-timeline">
         {journey.map((item) => (
-          <article className="about-timeline-item" key={item.number}>
-            <div className="timeline-number">{item.number}</div>
-
-            <div className="timeline-content">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </div>
-          </article>
+          <AboutTimelineItem key={item.number} {...item} />
         ))}
       </div>
 
       {/* Closing */}
-      <div className="about-closing">
-        <div>
-          <span className="panel-label">THE NEXT CHAPTER</span>
-          <h3>
-            Always learning.
-            <br />
-            Always building.
-          </h3>
-          <p>
-            I'm looking forward to collaborating with people,
-            contributing to meaningful projects and growing
-            as a developer.
-          </p>
-        </div>
-
-        <a href="#contact" className="about-closing-button">
-          Get in touch
-          <ArrowUpRight size={17} />
-        </a>
-      </div>
+      <AboutClosing
+        label="THE NEXT CHAPTER"
+        title="Always learning."
+        emphasizedTitle="Always building."
+        description="I'm looking forward to collaborating with people, contributing to meaningful projects and growing as a developer."
+        link={{ href: "#contact", text: "Get in touch" }}
+      />
     </section>
+    </>
   );
 }
 

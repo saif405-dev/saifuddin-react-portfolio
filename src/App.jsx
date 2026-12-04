@@ -215,7 +215,9 @@ function App() {
       }
 
       setFormFeedback(
-        "Your message has been sent successfully. Thank you!"
+        data.data?.confirmationEmailSent
+          ? "Thank you for your time. I will connect with you shortly via email."
+          : "Thank you for your message. It has been received successfully."
       );
 
       form.reset();
